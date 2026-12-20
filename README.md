@@ -1,2 +1,56 @@
-# Toi32
-Laboratório de demonstrações da notação Toi32 · Seis estudos interativos, notas ilustradas e testes de validação. https://toi32.baita.ac
+# Toi32 · Laboratório de demonstrações
+
+Aplicativo de estudo da notação Toi32, de Renato Toi e Baita Aceleradora. Cada roteiro apresenta uma conclusão, os apoios escolhidos e a regra que permite passar de um passo ao seguinte.
+
+[Laboratório](https://toi32.baita.ac/) · [Notas ilustradas](dist/nota.pdf)
+
+## Percursos de estudo
+
+| Caso | Roteiro | Alcance |
+|---|---|---|
+| Soma dos ímpares | Q ← A + T | Prova por diferença de quadrados |
+| Números triangulares | S ← D + R | Prova por duplicação |
+| Pitágoras | P ← C + M | Prova por áreas |
+| Fermat | F ← R + W | Esboço com resultados externos |
+| Poincaré | P ← H + G | Analogia com laços em superfícies |
+| Riemann | RH ← G + Z | Implicação condicional com pontos hipotéticos |
+
+Por exemplo, em Q ← A + T, Q é a conclusão. A identifica a borda de um quadrado e T justifica o cancelamento dos termos internos. O sinal + reúne os dois apoios. Os mapas são seletivos. Um mapa consistente, sozinho, não valida a demonstração.
+
+## Execução local
+
+Com Python 3, a partir da raiz do projeto, execute
+
+```sh
+python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
+```
+
+Abra [o laboratório local](http://127.0.0.1:8080/). Os arquivos estáticos já incluem as fontes, os diagramas e as seis notas. Use HTTP para permitir que o navegador carregue os modelos de PDF.
+
+## Testes
+
+Com Node.js 24, execute
+
+```sh
+node verificar.cjs
+```
+
+A verificação cobre as combinações dos controles e a correspondência dos parâmetros com os diagramas das notas. Os testes de interface e a revisão das hipóteses matemáticas são etapas separadas.
+
+## Manutenção
+
+O conteúdo está em `dist/casos.js`. As funções em `dist/grafico.js` e `dist/notas.js` geram os diagramas da tela e das notas. Para reconstruir os PDFs em Linux, instale as dependências abaixo e disponibilize as fontes Inter e DejaVu Sans nos caminhos de `gerar_notas.py`. A licença da fonte Inter está em [OFL.txt](dist/OFL.txt).
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install reportlab==4.4.10
+npm install --no-save --package-lock=false sharp@0.35.6
+.venv/bin/python gerar_notas.py
+node verificar.cjs
+```
+
+Para hospedar, sirva somente o conteúdo de `dist/`. O repositório contém uma cópia independente da versão do aplicativo. Alterações no GitHub não chegam automaticamente ao site.
+
+## Privacidade e referências
+
+O caderno e o progresso ficam no navegador, separados por domínio. Ao trocar de domínio, exporte suas anotações para manter uma cópia em texto. As perguntas para o agente só saem do aplicativo quando o estudante as compartilha. As referências matemáticas estão em cada percurso e nas notas em PDF.

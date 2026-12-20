@@ -1,0 +1,39 @@
+const {readFileSync}=require('node:fs'),assert=require('node:assert/strict')
+const {casos,draw}=Function(readFileSync('dist/casos.js','utf8')+'\n'+readFileSync('dist/grafico.js','utf8')+'\nreturn {casos,draw}')()
+let count=0
+for(const c of casos){
+ assert.equal(c.quiz.length,3)
+ assert.deepEqual(c.mapa.split(' '),[2,0,1].map(i=>c.passos[i][0]))
+ for(const [q,opt,i,h,r] of c.quiz){assert(q&&opt[i]&&h&&r);assert.equal(new Set(opt).size,3)}
+ function rec(v){
+ if(v.length<c.ctrl.length){let [,lo,hi]=c.ctrl[v.length];for(let j=lo;j<=hi;j++)rec([...v,j]);return}
+ for(const tor of c.id==='poincare'?[false,true]:[false]){
+ let [svg,ans,exp]=draw(c.id,v,tor);assert(!/undefined|NaN|Infinity/.test(svg+ans+exp));count++
+ let [n,b,m,t]=v
+ if(c.id==='impares')assert.equal((svg.match(/<rect /g)||[]).length,n*n)
+ if(c.id==='triangulares')assert.equal((svg.match(/<rect [^>]*fill="#56339b"/g)||[]).length,n*(n+1)/2)
+ if(c.id==='pitagoras')assert(ans.endsWith('= '+((n+b)**2-2*n*b)))
+ if(c.id==='fermat'){let s=BigInt(n)**BigInt(t)+BigInt(b)**BigInt(t),z=BigInt(m)**BigInt(t);assert(ans.includes(s===z?' = ':s>z?' > ':' < '))}
+ if(c.id==='riemann')assert.equal(exp.includes('coincidem'),n===50)
+ if(c.id==='poincare'&&n===100)assert.equal(exp.includes('chegou'),!tor)
+ }}
+ rec([])
+}
+console.log({count,cartoes:casos.flatMap(c=>c.passos).length,questoes:casos.flatMap(c=>c.quiz).length})
+const {noteData,plate}=Function(readFileSync('dist/grafico.js','utf8')+'\n'+readFileSync('dist/notas.js','utf8')+'\nreturn {noteData,plate}')()
+let total=0
+for(const a of casos){
+ function check(v){
+  if(v.length<a.ctrl.length){let [,lo,hi]=a.ctrl[v.length];for(let n=lo;n<=hi;n++)check([...v,n]);return}
+  for(const tor of a.id==='poincare'?[false,true]:[false]){
+    const s=noteData(a,v,tor),pic=plate(s)
+    assert.deepEqual([s.svg,s.answer,s.detail],draw(a.id,v,tor))
+    assert.equal(s.formula,a.passos[2][0]+' ← '+a.passos[0][0]+' + '+a.passos[1][0])
+    assert(!/NaN|undefined|Infinity/.test(pic))
+    for(const m of pic.matchAll(/<text x="271" y="(\d+)"/g))assert(+m[1]<198)
+    total++
+  }
+ }
+ check([])
+}
+console.log({notas:total})
