@@ -67,7 +67,7 @@ function graph(){
 }
 function steps(){
  let seq=[2,0,1]
- $('#steps').innerHTML='<div class="formula">'+seq.map((i,j)=>(j===1?' ← ':j===2?' + ':'')+'<button aria-label="Etapa '+d.passos[i][0]+'" class="'+(step===i?'chosen':'')+'" data-step="'+i+'">'+d.passos[i][0]+'</button>').join('')+'</div><center class="muted">'+keys()[0]+' usa os passos '+keys()[1]+' e '+keys()[2]+'. Selecione uma letra.</center><div class="steps">'+d.passos.map(([id,name,form,exp],i)=>'<div class="step"><button data-toggle="'+i+'" aria-expanded="'+(step===i)+'"><span class="key '+(i===2?'last':'')+'">'+id+'</span>'+name+icon('down')+'</button>'+(step===i?'<div class="rule">'+form+'</div><p>'+exp+'</p>':'')+'</div>').join('')+'</div><div class="limit"><b>Alcance</b> · '+d.limite+'</div>'
+ $('#steps').innerHTML='<div class="formula">'+seq.map((i,j)=>(j===1?' ← ':j===2?' + ':'')+'<button aria-label="Etapa '+d.passos[i][0]+'" class="'+(step===i?'chosen':'')+'" data-step="'+i+'">'+d.passos[i][0]+'</button>').join('')+'</div><center class="muted">'+keys()[0]+' usa os passos '+keys()[1]+' e '+keys()[2]+'. Selecione uma letra.<br><a href="notacao.html?caso='+d.id+'#mapas">Entenda este roteiro</a></center><div class="steps">'+d.passos.map(([id,name,form,exp],i)=>'<div class="step"><button data-toggle="'+i+'" aria-expanded="'+(step===i)+'"><span class="key '+(i===2?'last':'')+'">'+id+'</span>'+name+icon('down')+'</button>'+(step===i?'<div class="rule">'+form+'</div><p>'+exp+'</p>':'')+'</div>').join('')+'</div><div class="limit"><b>Alcance</b> · '+d.limite+'</div>'
 }
 function challenge(){
  const [q,opts,correct,tip,why]=d.quiz[quiz],ok=!!db.done[current()],wrong=selected>=0&&selected!==correct
@@ -94,7 +94,12 @@ document.addEventListener('click',async e=>{
  const a=b.dataset,action=a.do
  if(b.id==='close')return $('dialog').close()
  if(a.noteid)return openNote(casos.find(c=>c.id===a.noteid))
- if(b.id==='help'||action==='read')return tutorial()
+ if(b.id==='help'){
+   const context=mode===1?casos[Math.floor(card/3)]:d
+   location.assign('notacao.html?caso='+context.id)
+   return
+ }
+ if(action==='read')return tutorial()
  if(a.case){$('dialog').close();location.hash=a.case;choose(a.case);return}
  if(a.mode!==undefined){mode=+a.mode;if(mode===1){card=casos.indexOf(d)*3;flip=false}render();return}
  if(a.step!==undefined||a.toggle!==undefined){step=a.toggle!==undefined&&step===+a.toggle?-1:+(a.step??a.toggle);steps();$('#steps [data-'+(a.toggle!==undefined?'toggle':'step')+'="'+(a.toggle??a.step)+'"]').focus({preventScroll:true});return}

@@ -4,6 +4,16 @@ Aplicativo de estudo da notação Toi32, de Renato Toi e Baita Aceleradora. Cada
 
 [Laboratório](https://toi32.baita.ac/) · [Notas ilustradas](dist/nota.pdf)
 
+## Como ler e usar Toi32
+
+[Guia interativo](https://toi32.baita.ac/notacao.html) · [Guia em PDF](dist/BAITA_Toi32_Guia_Notacao.pdf)
+
+Leia **Q ← A + T** como “Q usa A e T”. A seta aponta para a conclusão. O sinal + reúne afirmações que sustentam o passo. As letras são locais a cada caso. Em mapas maiores, … pode indicar premissas que precisam ser consultadas na fonte.
+
+No exemplo dos ímpares, A identifica a borda de um quadrado como 2k − 1 = k² − (k − 1)². T cancela os quadrados intermediários. Para obter Q, substitua os termos pela expressão de A e aplique T de 1 até n. Restam n² − 0². Se começar em 3, sobram n² − 1². Para n = 4, compare 1 + 3 + 5 + 7 = 16 com 3 + 5 + 7 = 15.
+
+Use o mapa para localizar uma dúvida, explicar uma passagem ou identificar onde uma hipótese foi usada. A justificativa precisa explicitar a regra e suas condições. O roteiro seleciona apoios e pode omitir detalhes. Para recuperar integralmente uma prova é preciso preservar os dados e o procedimento de reconstrução.
+
 ## Percursos de estudo
 
 | Caso | Roteiro | Alcance |
@@ -15,7 +25,7 @@ Aplicativo de estudo da notação Toi32, de Renato Toi e Baita Aceleradora. Cada
 | Poincaré | P ← H + G | Analogia com laços em superfícies |
 | Riemann | RH ← G + Z | Implicação condicional com pontos hipotéticos |
 
-Por exemplo, em Q ← A + T, Q é a conclusão. A identifica a borda de um quadrado e T justifica o cancelamento dos termos internos. O sinal + reúne os dois apoios. Os mapas são seletivos. Um mapa consistente, sozinho, não valida a demonstração.
+Em cada caso, selecione **Entenda este roteiro** para abrir o mapa comentado. O guia inclui uma atividade sobre os números pares para testar a aplicação da mesma ideia em outro contexto.
 
 ## Execução local
 
@@ -46,6 +56,7 @@ python3 -m venv .venv
 .venv/bin/python -m pip install reportlab==4.4.10
 npm install --no-save --package-lock=false sharp@0.35.6
 .venv/bin/python gerar_notas.py
+.venv/bin/python gerar_guia.py
 node verificar.cjs
 ```
 

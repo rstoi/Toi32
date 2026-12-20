@@ -37,3 +37,16 @@ for(const a of casos){
  check([])
 }
 console.log({notas:total})
+// Correspondência dos exemplos do guia com os seis roteiros.
+const {guias,bordas}=Function(readFileSync('dist/guia.js','utf8')+'\nreturn {guias,bordas}')()
+assert.deepEqual(Object.keys(guias),casos.map(c=>c.id))
+for(const c of casos)assert(guias[c.id].length>60)
+for(let n=2;n<=7;n++)for(const retirar of [false,true]){
+ const {termos,total,camadas}=bordas(n,retirar)
+ assert.equal(camadas.length,n*n)
+ const visiveis=camadas.filter(k=>!retirar||k!==1)
+ assert.equal(visiveis.length,total)
+ assert.equal(termos.reduce((a,b)=>a+b,0),total)
+ assert.deepEqual([...new Set(visiveis)].map(k=>visiveis.filter(v=>v===k).length),termos)
+}
+console.log({mapasDoGuia:6,configuracoesDeBorda:12})
