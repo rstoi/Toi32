@@ -1,0 +1,130 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toi32 · Leitor de Riemann</title>
+<style>
+*{box-sizing:border-box}body{font:17px/1.55 system-ui,sans-serif;color:#2d1e42;margin:auto;max-width:880px;padding:24px;background:#f8f7fc;overflow-wrap:anywhere}small{font-weight:bold;color:#9b1265;letter-spacing:.1em}h1,h2{font:normal 2.3rem/1.12 Georgia,serif}h2{font-size:1.65rem}section{background:white;border:1px solid #e1dced;border-radius:16px;padding:20px;margin:20px 0}a{color:#512a93}input,select,textarea,button{font:inherit;max-width:100%;margin:6px 0}button,select{color:#472077;background:#f4eefb;border-radius:9px;border:1px solid #c8b9d9;cursor:pointer;padding:8px}button:hover{background:#e5daf7}textarea{width:100%;min-height:90px}pre{padding:14px;background:#281b3e;color:#f6f2ff;font-size:14px;overflow:auto;max-height:25rem}mark{background:#ffd1ea;color:#231537}details{border-top:1px solid #e1dced;padding:12px 0}summary{font-weight:bold;color:#542b94;cursor:pointer}#eq{font:1.7rem Georgia;color:#982363}#tiles{display:grid;gap:3px;margin:auto;max-width:340px}#tiles i{aspect-ratio:1;border-radius:10%}#tiles i.v{background:#59289b}#tiles i.r{background:#be176e}#tiles i.empty{visibility:hidden}footer{font-size:.9rem}
+</style>
+<small>BAITA  /  TOI32</small><h1>Como a prova chega a Riemann?</h1>
+<p>Na linha 4 de Main.lean, Z recebe G como argumento. Abra as etapas abaixo para seguir o caminho das estimativas de volume à exclusão de zeros.</p>
+<div><button data-step="RH">RH ← G + Z</button> <button data-step="G">G ← E + L1</button> <button data-step="E">E ← S + P + W + R</button> <button data-step="S">S ← U + C</button> <button data-step="U">U ← A + B</button> <button data-step="C">C ← K1 + K2</button> <button data-step="L1">L1 ← R</button></div>
+<section><label>Marco <select id="step"><option value="A">A · Limitar as normas</option><option value="B">B · Cobrir o espaço</option><option value="U">U · Limitar o covolume por cima</option><option value="K1">K1 · Controlar a razão de volumes</option><option value="K2">K2 · Controlar a razão inversa</option><option value="C">C · Obter a cota inferior</option><option value="S">S · Comparar as cotas</option><option value="P">P · Escolher as escalas</option><option value="W">W · Ajustar a segunda escala</option><option value="R">R · Definir o erro aritmético</option><option value="E">E · Estimar o erro</option><option value="L1">L1 · Aplicar o critério unilateral</option><option value="G">G · Excluir zeros à direita</option><option value="Z">Z · Usar a equação funcional</option><option value="RH">RH · Concluir RH</option><option value="D">D · Abrir o ramo de Dirichlet</option></select></label>
+<div id="eq"></div><p id="regra"></p><p id="rel"></p><a id="onde" target="_blank" rel="noopener"></a>
+<h2>Conferir no arquivo local</h2>
+<p>Escolha o módulo .lean indicado. O leitor compara o nome da declaração na linha de referência. A correspondência do nome não garante identidade do arquivo. O texto fica no navegador.</p>
+<input type="file" id="file" accept=".lean"><br><label>Linha @ <input type="number" id="line" min="1" value="4"></label> <button id="go">Mostrar trecho</button><p id="msg" role="status"></p><pre hidden id="source"></pre>
+</section>
+<section><h2>Os cinco enunciados</h2><details><summary>RH ← Z + G · riemannHypothesis</summary><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L4">Main.lean @4</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/LSeries/RiemannZeta.html#RiemannHypothesis">RiemannHypothesis</a></details><details><summary>ZETA ← RH · riemannZeta_eq_zero_re</summary><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L6">Main.lean @6</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Statements.lean#L3">RiemannZetaZerosOnLine</a></details><details><summary>NV ← G · LFunction_ne_zero_of_half_lt_re</summary><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L8">Main.lean @8</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Statements.lean#L6">DirichletLNonvanishingRightOfHalf</a></details><details><summary>DIR ← D + G · LFunction_eq_zero_re</summary><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L10">Main.lean @10</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Statements.lean#L10">DirichletLZerosOnLine</a></details><details><summary>PRIM ← DIR · LFunction_eq_zero_re_of_isPrimitive</summary><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L12">Main.lean @12</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Statements.lean#L14">PrimitiveDirichletLZerosOnLine</a></details>
+<h2>O que foi verificado?</h2><p>A Lean FRO e a Mathlib Initiative certificaram a prova original. Andrew Sutherland registrou a comparação dos cinco enunciados e a compilação da edição compacta. O Toi32 oferece uma interpretação dos passos, sem recompilar a prova. Veja o <a href="https://github.com/rstoi/Toi32/blob/main/docs/riemann.md">roteiro com as fontes</a>.</p>
+<p><a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">Comunicado Lean FRO e Mathlib Initiative, 21/11/2026</a></p><p><a href="https://math.mit.edu/~drew/grh/">Andrew Sutherland, MIT · edição original</a></p><p><a href="https://math.mit.edu/~drew/shortgrh/">Andrew Sutherland, MIT · verificação das edições reescritas</a></p><p><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/GUIDE.md">Guia da edição compacta, revisão 72fead10</a></p><p><a href="https://riemann.tamnd.com/proof/">Manual de tamnd · prova original</a></p></section>
+<section><h2>Pratique com números pares</h2><label>Fileiras <input id="n" type="range" min="1" max="12" value="4"></label>
+<div id="tiles" aria-hidden="true"></div><p id="soma" aria-live="polite"></p><p><b>E ← D + S.</b> Separe cada fileira de 2k em duas de k. Cada cor ocupa metade de um retângulo de lados n e n + 1. A soma das duas é n(n + 1).</p>
+<details><summary>Quanto somam os pares de 4 a 10?</summary>São 28. A soma até 10 vale 5 × 6. Retire o primeiro 2.</details>
+<a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/BigOperators/Intervals.html#Finset.sum_range_id_mul_two">Mathlib · use range (n + 1) para incluir n</a></section>
+<section><h2>Exporte o mapa</h2><label>Caso <select id="caso"><option value="riemann">Riemann</option><option value="pares">Pares</option></select></label>
+<label>Formato <select id="fmt"><option>Markdown</option><option>JSON</option></select></label>
+<p><label>Justificativa do passo <span id="alvo"></span><textarea id="nota"></textarea></label><label><input type="checkbox" id="incl"> Incluir esta justificativa no mapa</label></p>
+<p id="save">As justificativas ficam neste navegador, quando o armazenamento local está disponível.</p>
+<textarea id="prev" aria-label="Mapa para exportar" readonly></textarea><button id="down">Baixar mapa</button> <button id="copy">Copiar</button><span id="feedback" role="status"></span></section>
+<footer>Renato Toi · Baita Aceleradora · Edição compacta 72fead10</footer>
+<script>
+const rh={"formato":"Toi32-lab/1","caso":"riemann","titulo":"Riemann · Da notação à declaração Lean","alvo":"RH","revisao":"72fead102f663d5c7a407964a13dc0cf9d977207","escopo":"Roteiro seletivo de 16 marcos. D é um ramo paralelo. Diretas indica as referências entre os marcos no recorte Toi32 4.0. Um apoio didático pode ser uma hipótese recebida como argumento.","referencias":[{"titulo":"Comunicado Lean FRO e Mathlib Initiative, 21/11/2026","url":"https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"},{"titulo":"Andrew Sutherland, MIT · edição original","url":"https://math.mit.edu/~drew/grh/"},{"titulo":"Andrew Sutherland, MIT · verificação das edições reescritas","url":"https://math.mit.edu/~drew/shortgrh/"},{"titulo":"Guia da edição compacta, revisão 72fead10","url":"https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/GUIDE.md"},{"titulo":"Manual de tamnd · prova original","url":"https://riemann.tamnd.com/proof/"}],"etapas":[{"id":"A","nome":"Limitar as normas","apoios":[],"diretas":[],"regra":"A construção fornece formas curtas. Ainda é preciso mostrar que há direções independentes suficientes.","modulo":"New/Endgame/ShortAndEnough.lean","linha":138,"fim":168,"declaracao":"Data.short_forms","fonte":"https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L138-L168"},{"id":"B","nome":"Cobrir o espaço","apoios":[],"diretas":[],"regra":"As translações atingem dimensão próxima da dimensão total D. A diferença precisa entrar na estimativa.","modulo":"New/Endgame/ShortAndEnough.lean","linha":173,"fim":178,"declaracao":"Data.enough_forms","fonte":"https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L173-L178"},{"id":"U","nome":"Limitar o covolume por cima","apoios":["A","B"],"diretas":["A","B"],"regra":"Escolha vetores independentes. Controle suas normas por A e o número de direções por B. A cota se refere ao quadrado do covolume, o volume da célula da rede elevado ao quadrado.","modulo":"New/Endgame/LongForms.lean","linha":78,"fim":92,"declaracao":"Data.exists_family_covolumeSq_le","fonte":"https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L78-L92"},{"id":"K1","nome":"Controlar a razão de volumes","apoios":[],"diretas":[],"regra":"Limite a altura do quadrado de uma razão de volumes, sob a hipótese de admissibilidade das torções.","modulo":"New/Endgame/LongForms.lean","linha":19,"fim":32,"declaracao":"Data.heightLe_volume_ratio_sq","fonte":"https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L19-L32"},{"id":"K2","nome":"Controlar a razão inversa","apoios":[],"diretas":[],"regra":"A estimativa para a razão inversa inclui o índice da família de vetores.","modulo":"New/Endgame/LongForms.lean","linha":39,"fim":58,"declaracao":"Data.heightLe_volume_rows","fonte":"https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L39-L58"},{"id":"C","nome":"Obter a cota inferior","apoios":["K1","K2"],"diretas":["K1","K2"],"regra":"Combine as estimativas das razões opostas e conserve o termo de índice.","modulo":"New/Endgame/LongForms.lean","linha":63,"fim":71,"declaracao":"Data.integral_forms_long","fonte":"https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L63-L71"},{"id":"S","nome":"Comparar as cotas","apoios":["U","C"],"diretas":["U","C"],"regra":"Ao aplicar C à família de U, cancele a altura comum. Preserve o termo das dimensões faltantes. Se h for negativo e n \u003c D, então nh > Dh.","modulo":"New/Main.lean","linha":121,"fim":145,"declaracao":"star_inequality","fonte":"https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L121-L145"},{"id":"P","nome":"Escolher as escalas","apoios":[],"diretas":[],"regra":"Para 0 \u003c ε \u003c 1/100, escolha os dados admissíveis para x suficientemente grande.","modulo":"New/Data/DataExist.lean","linha":49,"fim":108,"declaracao":"exists_data","fonte":"https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean#L49-L108"},{"id":"W","nome":"Ajustar a segunda escala","apoios":[],"diretas":[],"regra":"Basta a existência de um ponto adequado da janela. A estimativa pode falhar em outros pontos.","modulo":"New/Endgame/OneSidedCriterion.lean","linha":73,"fim":99,"declaracao":"IsPolar.exists_window_sub_mul_le","fonte":"https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L73-L99"},{"id":"R","nome":"Definir o erro aritmético","apoios":[],"diretas":[],"regra":"O erro primeError envolve uma soma ponderada e depende do módulo e do primo auxiliar. Ele difere do resto geométrico.","modulo":"New/Endgame/PrimeError.lean","linha":38,"fim":39,"declaracao":"primeError","fonte":"https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L38-L39"},{"id":"E","nome":"Estimar o erro","apoios":["S","P","W","R"],"diretas":["S","P","W","R"],"regra":"Use S para controlar o resto e P e W para ajustar as escalas. Para x suficientemente grande, o erro definido em R admite a cota superior x^(8ε − 1/2). A estimativa é unilateral.","modulo":"New/Main.lean","linha":149,"fim":167,"declaracao":"eventually_primeError_le_rpow","fonte":"https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L149-L167"},{"id":"L1","nome":"Aplicar o critério unilateral","apoios":["R"],"diretas":["R"],"regra":"Sob as hipóteses indicadas para o módulo e a classe invertível, uma cota eventual para cada primo da classe exclui zeros da função regularizada quando Re(s) > β.","modulo":"New/Endgame/OneSidedCriterion.lean","linha":28,"fim":36,"declaracao":"entireL_ne_zero_of_primeError_le","fonte":"https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L28-L36"},{"id":"G","nome":"Excluir zeros à direita","apoios":["E","L1"],"diretas":["E","L1","R"],"regra":"Para σ > 1/2 escolha ε = (min(σ, 1) − 1/2)/51 e β = 1/2 + 8ε. Então ε \u003c 1/100 e β \u003c σ. Com a mudança de nível, E satisfaz a condição de L1. Exclui-se o polo do caráter principal.","modulo":"New/Main.lean","linha":174,"fim":190,"declaracao":"New.grh","fonte":"https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L174-L190"},{"id":"Z","nome":"Usar a equação funcional","apoios":["G"],"diretas":[],"regra":"A hipótese h recebe G na aplicação final. Para o módulo 1, a ausência de zeros à direita e a equação funcional da zeta completada excluem zeros não triviais à esquerda. A reflexão usada no código é 1 − s.","modulo":"New/Main.lean","linha":200,"fim":204,"declaracao":"New.zeta_zeros_on_line","fonte":"https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L200-L204"},{"id":"RH","nome":"Concluir RH","apoios":["G","Z"],"diretas":["G","Z"],"regra":"Aplique Z a G. Os zeros de zeta considerados têm parte real 1/2. A definição exclui os inteiros pares negativos e o ponto s = 1.","modulo":"Main.lean","linha":4,"fim":4,"declaracao":"riemannHypothesis","fonte":"https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L4-L4"},{"id":"D","nome":"Abrir o ramo de Dirichlet","apoios":["G"],"diretas":[],"regra":"Usando G como hipótese, conclua que os zeros de funções L na faixa aberta 0 \u003c Re(s) \u003c 1 têm parte real 1/2. Este ramo paralelo é aplicado em Main.lean, linha 10.","modulo":"New/Main.lean","linha":194,"fim":196,"declaracao":"New.zeros_on_line","fonte":"https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L194-L196"}],"teoremas":[{"id":"RH","nome":"riemannHypothesis","tipo":"RiemannHypothesis","linha":4,"apoios":["Z","G"],"url":"https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L4","definicao":"https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/LSeries/RiemannZeta.html#RiemannHypothesis"},{"id":"ZETA","nome":"riemannZeta_eq_zero_re","tipo":"RiemannZetaZerosOnLine","linha":6,"apoios":["RH"],"url":"https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L6","definicao":"https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Statements.lean#L3"},{"id":"NV","nome":"LFunction_ne_zero_of_half_lt_re","tipo":"DirichletLNonvanishingRightOfHalf","linha":8,"apoios":["G"],"url":"https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L8","definicao":"https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Statements.lean#L6"},{"id":"DIR","nome":"LFunction_eq_zero_re","tipo":"DirichletLZerosOnLine","linha":10,"apoios":["D","G"],"url":"https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L10","definicao":"https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Statements.lean#L10"},{"id":"PRIM","nome":"LFunction_eq_zero_re_of_isPrimitive","tipo":"PrimitiveDirichletLZerosOnLine","linha":12,"apoios":["DIR"],"url":"https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L12","definicao":"https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Statements.lean#L14"}]},pares={formato:'Toi32-lab/1',caso:'pares',alvo:'E',titulo:'Soma dos pares positivos',etapas:[{id:'D',apoios:[],regra:'Coloque 2 em evidência. Cada cor reúne uma cópia de 1 até n.'},{id:'S',apoios:[],regra:'Duas escadas invertidas formam um retângulo de lados n e n + 1. Uma escada mede n(n + 1)/2.'},{id:'E',apoios:['D','S'],regra:'Substitua S em 2S. O resultado é n(n + 1) para todo inteiro n ≥ 1.'}]}
+
+const $=id=>document.getElementById(id),formula=e=>e.id+' ← '+(e.apoios.join(' + ')||'…')
+let lines=[],m,token=0,cache={}
+function render(){
+ const i=Number($('line').value)
+ $('source').hidden=true
+ if(!lines.length){$('msg').textContent='Selecione '+m.modulo+'.';return}
+ if(!Number.isInteger(i)||i<1||i>lines.length){$('msg').textContent='Escolha uma linha de 1 a '+lines.length+'.';return}
+ const ok=(lines[m.linha-1]||'').trim().split(/\s+/)[1]===m.declaracao
+ $('msg').textContent=ok?'Nome localizado em @'+m.linha+' · '+m.declaracao:'O nome esperado não coincide com a linha de referência. Confira o módulo e a revisão.'
+ const pre=$('source')
+ pre.replaceChildren()
+ for(let j=Math.max(1,i-3);j<=Math.min(i+4,lines.length);j++){
+  const x=document.createElement(j===i?'mark':'span')
+  x.textContent=j+'   '+lines[j-1]+'\n'
+  pre.append(x)
+ }
+ pre.hidden=false
+}
+function key(){return 'toi32.leitura.'+($('caso').value==='pares'?'pares.E':'riemann.'+m.id)}
+function loadNote(){
+ $('incl').checked=false
+ $('alvo').textContent=$('caso').value==='pares'?'E':m.id
+ let val=cache[key()]||''
+ try{val=cache[key()]??localStorage.getItem(key())??''}catch{}
+ $('nota').value=val
+ preview()
+}
+function select(id){
+ m=rh.etapas.find(x=>x.id===id)||rh.etapas.find(x=>x.id==='RH')
+ $('step').value=m.id
+ $('eq').textContent=formula(m)
+ $('regra').textContent=m.regra
+ $('rel').textContent='Referências diretas no recorte · '+(m.diretas.join(', ')||'nenhuma')
+ $('onde').textContent=m.modulo+' @'+m.linha+' · '+m.declaracao
+ $('onde').href=m.fonte
+ $('line').value=m.linha
+ render();loadNote()
+}
+$('file').onchange=async e=>{
+ const f=e.target.files[0],v=++token
+ lines=[];render()
+ if(!f||f.size>5242880||!f.name.toLowerCase().endsWith('.lean')){$('msg').textContent='Use um arquivo .lean de até 5 MiB.';return}
+ try{
+ const t=await f.text()
+ if(v!==token)return
+ lines=t.split(/\r\n?|\n/)
+ if(lines.at(-1)==='')lines.pop()
+ render()
+ }catch{$('msg').textContent='Falha ao ler o arquivo.'}
+}
+$('go').onclick=render
+$('step').onchange=e=>select(e.target.value)
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>select(b.dataset.step))
+function build(r,nota,id,json){
+ const out={...r}
+ if(nota.trim())out.justificativa={passo:id,texto:nota}
+ if(json)return JSON.stringify(out,null,2)
+ const a=['# '+r.titulo,r.escopo||'Para n inteiro positivo.']
+ for(const e of r.etapas)a.push('## '+formula(e),e.regra,...(e.fonte?['['+e.modulo+' @'+e.linha+']('+e.fonte+')']:[]))
+ if(r.teoremas)for(const t of r.teoremas)a.push('['+t.nome+']('+t.url+')')
+ if(r.referencias)for(const x of r.referencias)a.push('['+x.titulo+']('+x.url+')')
+ if(out.justificativa)a.push('## Minha justificativa · '+id,nota.split(/\r?\n/).map(x=>'    '+x).join('\n'))
+ return a.join('\n\n')
+}
+function preview(){
+ const r=$('caso').value==='pares'?pares:rh
+ $('prev').value=build(r,$('incl').checked?$('nota').value:'',r===pares?'E':m.id,$('fmt').value==='JSON')
+ $('feedback').textContent=''
+}
+$('nota').oninput=()=>{
+ cache[key()]=$('nota').value
+ try{localStorage.setItem(key(),cache[key()]);$('save').textContent='Salvo neste navegador.'}catch{$('save').textContent='Disponível só nesta sessão.'}
+ preview()
+}
+$('caso').onchange=loadNote
+$('fmt').onchange=$('incl').onchange=preview
+$('down').onclick=()=>{
+ const a=document.createElement('a'),j=$('fmt').value==='JSON'
+ a.href=URL.createObjectURL(new Blob([$('prev').value],{type:j?'application/json':'text/markdown;charset=utf-8'}))
+ a.download='Toi32_'+$('caso').value+(j?'.json':'.md')
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('prev').value);$('feedback').textContent=' Copiado.'}
+ catch{$('prev').select();$('feedback').textContent=' Use Copiar no seu dispositivo.'}
+}
+function tiles(n){
+ const cells=[]
+ for(let i=1;i<=n;i++)for(let j=0;j<2*n;j++)cells.push(j<n-i||j>=n+i?'empty':j<n?'v':'r')
+ return cells
+}
+function draw(){
+ const n=Number($('n').value)
+ $('tiles').style.gridTemplateColumns='repeat('+2*n+',1fr)'
+ $('tiles').innerHTML=tiles(n).map(c=>'<i class="'+c+'"></i>').join('')
+ $('soma').textContent=Array.from({length:n},(_,i)=>2*(i+1)).join(' + ')+' = '+n*(n+1)+'. Cada cor tem '+n*(n+1)/2+' de um total de '+n*(n+1)+'.'
+}
+$('n').oninput=draw
+draw();select(location.hash.slice(1))
+</script></html>

@@ -4,6 +4,12 @@ Aplicativo de estudo da notação Toi32, de Renato Toi e Baita Aceleradora. Cada
 
 [Laboratório](https://toi32.baita.ac/) · [Notas ilustradas](dist/nota.pdf)
 
+## Riemann e números pares · material complementar
+
+[Mapa com 16 marcos e situação da verificação Lean](docs/riemann.md) · [Dados em JSON](docs/riemann.json) · [Leitor interativo para baixar](https://raw.githubusercontent.com/rstoi/Toi32/main/docs/leitor.html)
+
+Salve o leitor como `leitor.html` e abra no navegador. Ele funciona localmente, sem instalação. Escolha um marco para consultar a fonte ou abrir um módulo `.lean` do seu computador. Experimente a soma dos pares e exporte cada mapa em Markdown ou JSON. Para compartilhar a justificativa pessoal, marque a opção de incluí-la na exportação.
+
 ## Como ler e usar Toi32
 
 [Guia interativo](https://toi32.baita.ac/notacao.html) · [Guia em PDF](dist/BAITA_Toi32_Guia_Notacao.pdf)
