@@ -64,7 +64,7 @@ intro:'Mova um ponto hipotético na faixa crítica. O ponto refletido fica na me
 limite:'Os pontos são hipotéticos. O gráfico não calcula ζ(s) nem estabelece G. A simetria sozinha admite pares fora da reta. Os zeros triviais negativos estão fora deste argumento.',
 quiz:[['Se um zero não trivial tivesse parte real 0,23, qual seria a parte real do reflexo?',['0,77','−0,23','0,50'],0,'As partes reais somam 1.','1 − 0,23 = 0,77. O par é hipotético.'],['Que premissa falta para concluir RH usando essa simetria?',['A existência da reta crítica','Uma lista finita de zeros sobre a reta','Excluir todos os zeros não triviais à direita'],2,'Um par simétrico pode ficar fora da reta.','Com G, nenhum ponto à esquerda teria um reflexo permitido à direita.']],
 nota:'Escreva com suas palavras por que um par simétrico pode ficar fora da reta.',
-refs:[['NIST · DLMF §25.10, zeros da função zeta','https://dlmf.nist.gov/25.10'],['Clay Mathematics Institute · Enunciado de Riemann','https://www.claymath.org/millennium/riemann-hypothesis/']]
+refs:[['Leitor Lean · confira os 16 marcos','lean.html#RH'],['NIST · DLMF §25.10, zeros da função zeta','https://dlmf.nist.gov/25.10'],['Clay Mathematics Institute · Enunciado de Riemann','https://www.claymath.org/millennium/riemann-hypothesis/']]
 }
 ]
 const leitura=[
@@ -76,3 +76,89 @@ const leitura=[
 ['Em RH ← G + Z, qual seria um erro de leitura?',['Interpretar Z como uma implicação','Identificar G como premissa','Tratar a presença da letra G como prova de G'],2,'O roteiro lista apoios. Que argumento estabelece G?','Uma letra localiza uma condição. A validade da condição precisa de justificativa própria.']
 ]
 casos.forEach((a,i)=>a.quiz.push(leitura[i]))
+
+casos.splice(3,0,{
+  "id": "pares",
+  "nome": "Soma dos pares",
+  "titulo": "A soma dos pares positivos",
+  "area": "Aritmética",
+  "tipo": "Prova completa",
+  "pergunta": "Qual é a soma de 2 até 2n, contando de dois em dois?",
+  "intro": "Mude o número de fileiras. Na fileira k há k peças de cada cor. Como juntar as duas escadas em um retângulo?",
+  "ctrl": [
+    [
+      "Fileiras n",
+      1,
+      12,
+      4
+    ]
+  ],
+  "mapa": "E D S",
+  "passos": [
+    [
+      "D",
+      "Separe as duas cores",
+      "2 + 4 + … + 2n = 2(1 + 2 + … + n)",
+      "Cada parcela 2k é k + k. Agrupe as parcelas da mesma cor. As duas escadas têm a mesma quantidade S de peças."
+    ],
+    [
+      "S",
+      "Meça uma escada",
+      "S = n(n + 1)/2",
+      "Inverta a ordem das fileiras de uma das escadas. Junte sua fileira de n + 1 − k peças à fileira k da outra cor. Cada uma das n fileiras terá n + 1 peças. Cada cor ocupa metade desse retângulo."
+    ],
+    [
+      "E",
+      "Substitua o valor de S",
+      "2S = 2 × n(n + 1)/2 = n(n + 1)",
+      "Use D para escrever a soma dos pares como 2S. Insira o valor calculado em S e cancele o fator 2."
+    ]
+  ],
+  "limite": "Para n inteiro positivo, a primeira parcela é 2 e a última é 2n. Começar em 4 retira duas peças da soma, para n ≥ 2.",
+  "quiz": [
+    [
+      "Quanto somam os pares de 4 até 10?",
+      [
+        "30",
+        "28",
+        "20"
+      ],
+      1,
+      "A expressão 5 × 6 inclui a primeira parcela, 2.",
+      "4 + 6 + 8 + 10 = 30 − 2 = 28."
+    ],
+    [
+      "O que muda quando n passa de 4 para 5?",
+      [
+        "Entram 5 peças",
+        "Entram 8 peças",
+        "Entram 10 peças"
+      ],
+      2,
+      "Conte as duas cores da nova fileira.",
+      "A diferença 5 × 6 − 4 × 5 vale 10."
+    ],
+    [
+      "Em E ← D + S, por que usar S?",
+      [
+        "Para calcular o total de uma cor",
+        "Para dizer que 2k é par",
+        "Para definir o número de fileiras"
+      ],
+      0,
+      "D já separou a soma em duas iguais.",
+      "S calcula a metade. Substituí-la em 2S dá n(n + 1)."
+    ]
+  ],
+  "nota": "Explique como juntar as duas cores em um retângulo e o que muda se faltar a primeira fileira.",
+  "refs": [
+    [
+      "Mathlib · dobro da soma em range (n + 1)",
+      "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/BigOperators/Intervals.html#Finset.sum_range_id_mul_two"
+    ],
+    [
+      "Rever a soma de 1 até n",
+      "./#triangulares"
+    ]
+  ]
+})

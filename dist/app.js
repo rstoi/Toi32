@@ -1,5 +1,7 @@
 const $=s=>document.querySelector(s)
+const tamanho=casos.length*3
 const icons={
+pares:'M3 19h18M6 14h12M9 9h6M11 4h2',
 lab:'M9 3h6M10 3v7L4 20q0 1 2 1h12q2 0 2-1l-6-10V3M8 14h8',
 book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
 cards:'M3 17V4h13M7 8h14v13H7zM10 12h8m-8 4h5',
@@ -24,10 +26,10 @@ let mode=0,d,step=0,quiz=0,toro=false,card=0,flip=false,selected=-1,hint=false
 function total(){return Object.values(db.done).filter(Boolean).length}
 function keys(){return d.mapa.split(' ')}
 function current(){return d.id+quiz}
-function sidebar(){return ['Fundamentos','Grandes problemas'].map((x,i)=>'<div class="side"><small>'+x+'</small>'+casos.slice(i*3,i*3+3).map(a=>'<button data-case="'+a.id+'" class="'+(a===d?'on':'')+'">'+icon(a.id)+a.nome+(a.quiz.every((_,j)=>db.done[a.id+j])?'<em>✓</em>':'')+'</button>').join('')+'</div>').join('')+'<div class="prog"><b>Seu progresso</b><div class="bar"><div style="width:'+100*total()/18+'%"></div></div>'+total()+' de 18 desafios resolvidos</div>'}
+function sidebar(){return ['Fundamentos','Grandes problemas'].map((x,i)=>'<div class="side"><small>'+x+'</small>'+(i?casos.slice(4):casos.slice(0,4)).map(a=>'<button data-case="'+a.id+'" class="'+(a===d?'on':'')+'">'+icon(a.id)+a.nome+(a.quiz.every((_,j)=>db.done[a.id+j])?'<em>✓</em>':'')+'</button>').join('')+'</div>').join('')+'<div class="side"><a href="lean.html">Leitor e verificação Lean</a></div><div class="prog"><b>Seu progresso</b><div class="bar"><div style="width:'+100*total()/tamanho+'%"></div></div>'+total()+' de '+tamanho+' desafios resolvidos</div>'}
 function progress(){
  $('aside').innerHTML=sidebar()
- $('.mobile').innerHTML='<button data-do="cases">'+d.nome+icon('down')+'</button><span>'+total()+'/18 desafios</span>'
+ $('.mobile').innerHTML='<button data-do="cases">'+d.nome+icon('down')+'</button><span>'+total()+'/'+tamanho+' desafios</span>'
 }
 function pop(content){$('dialog').classList.remove('reading');$('#info').innerHTML=content;if(!$('dialog').open)$('dialog').showModal();$('dialog').scrollTop=0}
 function tutorial(){
@@ -48,7 +50,7 @@ function render(){
  window.scrollTo(0,0)
 }
 function lab(){
- $('main').innerHTML='<div class="kicker"><small>'+d.area+'</small><span class="tag">'+d.tipo+'</span></div><h1>'+d.titulo+'</h1><p class="lead">'+d.pergunta+'</p><div class="grid"><article><div class="split"><h2>'+icon('lab')+'Experimento</h2><button class="text" data-do="reset">Restaurar</button></div><p>'+d.intro+'</p>'+(d.id==='poincare'?'<div class="switch"></div>':'')+'<div class="paper"><div id="plot"></div><div class="answer"></div></div><div class="controls"></div><div class="detail" aria-live="polite"></div></article><article><div class="split"><h2>'+icon('map')+'Roteiro Toi32</h2><button class="text" data-do="read">Nota ilustrada</button></div><div id="steps"></div></article></div><article class="bottom" id="quiz"></article><article class="bottom"><h2>'+icon('pen')+'Explique do seu jeito</h2><p>'+d.nota+'</p>'+area(d)+'<div class="actions"><button class="secondary" data-do="tutor">Preparar pergunta para o agente</button><button class="text" data-mode="2">Ver caderno</button></div></article><article class="bottom sources"><h2>'+icon('book')+'Para aprofundar</h2><button class="secondary" data-do="read">Nota ilustrada · '+d.nome+'</button>'+d.refs.map(r=>'<a target="_blank" rel="noopener" href="'+r[1]+'">'+r[0]+'</a>').join('')+'</article><div class="actions"><button class="primary" data-case="'+next().id+'">Estudar '+next().nome+'</button><button class="text" data-mode="1">Revisar com cartões</button></div>'
+ $('main').innerHTML='<div class="kicker"><small>'+d.area+'</small><span class="tag">'+d.tipo+'</span></div><h1>'+d.titulo+'</h1><p class="lead">'+d.pergunta+'</p><div class="grid"><article><div class="split"><h2>'+icon('lab')+'Experimento</h2><button class="text" data-do="reset">Restaurar</button></div><p>'+d.intro+'</p>'+(d.id==='poincare'?'<div class="switch"></div>':'')+'<div class="paper"><div id="plot"></div><div class="answer"></div></div><div class="controls"></div><div class="detail" aria-live="polite"></div></article><article><div class="split"><h2>'+icon('map')+'Roteiro Toi32</h2><button class="text" data-do="read">Nota ilustrada</button></div><div id="steps"></div></article></div><article class="bottom" id="quiz"></article><article class="bottom"><h2>'+icon('pen')+'Explique do seu jeito</h2><p>'+d.nota+'</p>'+area(d)+'<div class="actions"><button class="secondary" data-do="tutor">Preparar pergunta para o agente</button><button class="text" data-mode="2">Ver caderno</button><button class="outline" data-do="map">Exportar mapa</button></div></article><article class="bottom sources"><h2>'+icon('book')+'Para aprofundar</h2><button class="secondary" data-do="read">Nota ilustrada · '+d.nome+'</button>'+d.refs.map(r=>'<a target="_blank" rel="noopener" href="'+r[1]+'">'+r[0]+'</a>').join('')+'</article><div class="actions"><button class="primary" data-case="'+next().id+'">Estudar '+next().nome+'</button><button class="text" data-mode="1">Revisar com cartões</button></div>'
  controls();steps();challenge()
 }
 function next(){return casos[(casos.indexOf(d)+1)%casos.length]}
@@ -67,7 +69,7 @@ function graph(){
 }
 function steps(){
  let seq=[2,0,1]
- $('#steps').innerHTML='<div class="formula">'+seq.map((i,j)=>(j===1?' ← ':j===2?' + ':'')+'<button aria-label="Etapa '+d.passos[i][0]+'" class="'+(step===i?'chosen':'')+'" data-step="'+i+'">'+d.passos[i][0]+'</button>').join('')+'</div><center class="muted">'+keys()[0]+' usa os passos '+keys()[1]+' e '+keys()[2]+'. Selecione uma letra.<br><a href="notacao.html?caso='+d.id+'#mapas">Entenda este roteiro</a></center><div class="steps">'+d.passos.map(([id,name,form,exp],i)=>'<div class="step"><button data-toggle="'+i+'" aria-expanded="'+(step===i)+'"><span class="key '+(i===2?'last':'')+'">'+id+'</span>'+name+icon('down')+'</button>'+(step===i?'<div class="rule">'+form+'</div><p>'+exp+'</p>':'')+'</div>').join('')+'</div><div class="limit"><b>Alcance</b> · '+d.limite+'</div>'
+ $('#steps').innerHTML='<div class="formula">'+seq.map((i,j)=>(j===1?' ← ':j===2?' + ':'')+'<button aria-label="Etapa '+d.passos[i][0]+'" class="'+(step===i?'chosen':'')+'" data-step="'+i+'">'+d.passos[i][0]+'</button>').join('')+'</div><center class="muted">'+keys()[0]+' usa os passos '+keys()[1]+' e '+keys()[2]+'. Selecione uma letra.<br><a href="notacao.html?caso='+d.id+'#mapas">Entenda este roteiro</a>'+(d.id==='riemann'?'<br><a href="lean.html#G">Abrir os 16 marcos e a verificação Lean</a>':'')+'</center><div class="steps">'+d.passos.map(([id,name,form,exp],i)=>'<div class="step"><button data-toggle="'+i+'" aria-expanded="'+(step===i)+'"><span class="key '+(i===2?'last':'')+'">'+id+'</span>'+name+icon('down')+'</button>'+(step===i?'<div class="rule">'+form+'</div><p>'+exp+'</p>':'')+'</div>').join('')+'</div><div class="limit"><b>Alcance</b> · '+d.limite+'</div>'
 }
 function challenge(){
  const [q,opts,correct,tip,why]=d.quiz[quiz],ok=!!db.done[current()],wrong=selected>=0&&selected!==correct
@@ -75,10 +77,10 @@ function challenge(){
 }
 function cards(){
  let a=casos[Math.floor(card/3)],p=a.passos[card%3]
- $('main').innerHTML='<small>Revisão ativa</small><h1>Cartões de estudo</h1><p>Reconstrua o passo antes de conferir a resposta.</p><article><div class="split"><b>'+a.nome+'</b><span class="muted">'+(card+1)+' de 18</span></div><div class="review">'+a.mapa.split(' ')[0]+' ← '+a.mapa.split(' ').slice(1).join(' + ')+'</div><h2>O que o passo '+p[0]+' permite afirmar?</h2><p>'+p[1]+'</p>'+(flip?'<div class="limit"><div class="rule">'+p[2]+'</div><p>'+p[3]+'</p>'+a.limite+'</div>':'')+'<div class="actions"><button class="outline" data-do="read">Nota ilustrada</button><button class="primary" data-do="flip">'+(flip?'Ocultar resposta':'Conferir resposta')+'</button><button class="outline" data-do="prev">Anterior</button><button class="outline" data-do="next">Próximo</button><button class="text" data-case="'+a.id+'">Abrir caso</button></div></article>'
+ $('main').innerHTML='<small>Revisão ativa</small><h1>Cartões de estudo</h1><p>Reconstrua o passo antes de conferir a resposta.</p><article><div class="split"><b>'+a.nome+'</b><span class="muted">'+(card+1)+' de '+tamanho+'</span></div><div class="review">'+a.mapa.split(' ')[0]+' ← '+a.mapa.split(' ').slice(1).join(' + ')+'</div><h2>O que o passo '+p[0]+' permite afirmar?</h2><p>'+p[1]+'</p>'+(flip?'<div class="limit"><div class="rule">'+p[2]+'</div><p>'+p[3]+'</p>'+a.limite+'</div>':'')+'<div class="actions"><button class="outline" data-do="read">Nota ilustrada</button><button class="primary" data-do="flip">'+(flip?'Ocultar resposta':'Conferir resposta')+'</button><button class="outline" data-do="prev">Anterior</button><button class="outline" data-do="next">Próximo</button><button class="text" data-case="'+a.id+'">Abrir caso</button></div></article>'
 }
 function notebook(){
- $('main').innerHTML='<small>Estudo pessoal</small><h1>Meu caderno</h1><p>'+total()+' de 18 desafios resolvidos. Exporte suas explicações para consultar ou compartilhar.</p><button data-do="export" class="primary">Exportar caderno (.txt)</button>'+casos.map(a=>'<article class="bottom"><div class="split"><h2>'+a.nome+'</h2><button class="text" data-noteid="'+a.id+'">Nota ilustrada</button><button class="outline" data-case="'+a.id+'">Estudar</button></div><p>'+a.nota+'</p>'+area(a)+'</article>').join('')
+ $('main').innerHTML='<small>Estudo pessoal</small><h1>Meu caderno</h1><p>'+total()+' de '+tamanho+' desafios resolvidos. Exporte suas explicações para consultar ou compartilhar.</p><button data-do="export" class="primary">Exportar caderno (.txt)</button>'+casos.map(a=>'<article class="bottom"><div class="split"><h2>'+a.nome+'</h2><button class="text" data-noteid="'+a.id+'">Nota ilustrada</button><button class="outline" data-case="'+a.id+'">Estudar</button></div><p>'+a.nota+'</p>'+area(a)+'</article>').join('')
 }
 function tutor(){
  let msg='Agente Toi32, ajude-me a estudar '+d.nome+'. O roteiro é '+keys()[0]+' ← '+keys().slice(1).join(' + ')+'. Minha dúvida ou explicação é “'+(db.notes[d.id]?.trim()||d.nota)+'”. Faça uma pergunta por vez, dê uma pista antes da resposta e indique o que depende de resultados externos.'
@@ -99,6 +101,7 @@ document.addEventListener('click',async e=>{
    location.assign('notacao.html?caso='+context.id)
    return
  }
+ if(action==='map')return exportarMapa()
  if(action==='read')return tutorial()
  if(a.case){$('dialog').close();location.hash=a.case;choose(a.case);return}
  if(a.mode!==undefined){mode=+a.mode;if(mode===1){card=casos.indexOf(d)*3;flip=false}render();return}
@@ -112,7 +115,7 @@ document.addEventListener('click',async e=>{
  if(action==='tutor')tutor()
  if(action==='copy'){try{await navigator.clipboard.writeText($('#msg').value);$('#notice').textContent='Pergunta copiada.'}catch{$('#msg').select();$('#notice').textContent='Use a opção Copiar do dispositivo.'}}
  if(action==='flip'){flip=!flip;cards()}
- if(action==='prev'||action==='next'){card=(card+(action==='prev'?17:1))%18;flip=false;cards()}
+ if(action==='prev'||action==='next'){card=(card+(action==='prev'?tamanho-1:1))%tamanho;flip=false;cards()}
  if(action==='export'){
  const text='Toi32 · Caderno de estudo\n\n'+casos.map(a=>[a.nome,a.tipo,a.nota,db.notes[a.id]||'Sem anotação',a.quiz.map((q,i)=>q[0]+'  '+(db.done[a.id+i]?'Resolvido':'A estudar')).join('\n')].join('\n')).join('\n\n')
  const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));l.download='Toi32_Caderno.txt';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),5000)
@@ -121,3 +124,40 @@ document.addEventListener('click',async e=>{
 window.addEventListener('hashchange',()=>{if(location.hash.slice(1)!==d.id)choose(location.hash.slice(1)||db.id)})
 document.querySelector('main').insertAdjacentHTML('beforebegin','<div class="mobile"></div>')
 choose(location.hash.slice(1)||db.id)
+
+function mapaCaso(a,nota=''){
+ const [alvo,...apoios]=a.mapa.split(' ')
+ const etapas=a.passos.map(([id,nome,formula,regra])=>({id,nome,formula,regra,apoios:id===alvo?apoios:[]}))
+ const m={formato:'Toi32-lab/1',caso:a.id,titulo:a.titulo,alvo,escopo:a.limite,etapas,referencias:a.refs.map(([titulo,url])=>({titulo,url:url.startsWith('http')?url:'https://toi32.baita.ac/'+url.replace(/^\.\//,'')}))}
+ if(nota.trim())m.justificativa={passo:alvo,texto:nota}
+ return m
+}
+function emMarkdown(m){
+ const e=m.etapas.find(p=>p.id===m.alvo)
+ const t=['# '+m.titulo,m.alvo+' ← '+e.apoios.join(' + '),m.escopo]
+ for(const p of m.etapas)t.push('## '+p.id+' · '+p.nome,p.formula,p.regra)
+ t.push('## Referências',...m.referencias.map(x=>'['+x.titulo+']('+x.url+')'))
+ if(m.justificativa)t.push('## Minha justificativa',m.justificativa.texto.split(/\r?\n/).map(v=>'    '+v).join('\n'))
+ return t.join('\n\n')
+}
+function exportarMapa(){
+ pop('<h2>Exportar mapa · '+d.nome+'</h2><p>O roteiro inclui os três passos do caso e as fontes.</p>'+(d.id==='riemann'?'<p><a href="lean.html">Exportar a leitura ampliada de 16 marcos</a></p>':'')+'<label><input type="checkbox" id="incluir"> Incluir minha explicação do caderno</label><p><label>Formato <select id="formato"><option>Markdown</option><option>JSON</option></select></label></p><textarea id="saida" aria-label="Mapa pronto para copiar" readonly></textarea><div class="actions"><button class="primary" id="baixar">Baixar mapa</button><button class="outline" id="copiarMapa">Copiar</button></div><p role="status" id="retorno"></p>')
+ const caixa=$('#saida'),form=$('#formato'),incluir=$('#incluir')
+ function atualizar(){
+  const m=mapaCaso(d,incluir.checked?db.notes[d.id]||'':'')
+  caixa.value=form.value==='JSON'?JSON.stringify(m,null,2):emMarkdown(m)
+  $('#retorno').textContent=''
+ }
+ incluir.onchange=form.onchange=atualizar
+ atualizar()
+ $('#baixar').onclick=()=>{
+  const l=document.createElement('a'),json=form.value==='JSON'
+  l.href=URL.createObjectURL(new Blob([caixa.value],{type:json?'application/json':'text/markdown;charset=utf-8'}))
+  l.download='Toi32_'+d.id+(json?'.json':'.md')
+  l.click();setTimeout(()=>URL.revokeObjectURL(l.href),5000)
+ }
+ $('#copiarMapa').onclick=async()=>{
+  try{await navigator.clipboard.writeText(caixa.value);$('#retorno').textContent='Mapa copiado.'}
+  catch{caixa.select();$('#retorno').textContent='Use a opção Copiar do dispositivo.'}
+ }
+}

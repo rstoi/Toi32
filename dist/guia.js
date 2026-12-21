@@ -2,9 +2,10 @@ const guias={
  impares:'Substitua cada ímpar pela diferença indicada em A. Em T, cancele quadrados de sinais opostos. Confira se o termo inicial é zero.',
  triangulares:'Ao encaixar a segunda cópia de D, o retângulo de R conta cada parcela duas vezes. Divida a área por dois.',
  pitagoras:'Em C, justifique os ângulos retos e os lados iguais do centro. Em M, expanda (a + b)² e retire a área dos quatro triângulos.',
+ pares:'Em D, divida cada fileira em duas metades. Em S, inverta a ordem das fileiras de uma das metades e complete um retângulo de n por n + 1. A área total é E.',
  fermat:'Para um expoente primo a partir de 5, a hipótese de solução leva em R a uma curva que teria de ser não modular. W exige que ela seja modular. Essa contradição exclui a solução nesse ramo.',
  poincare:'Confira em H a dimensão 3 e as demais hipóteses. O resultado citado em G dá o caso esférico. A simples conexidade exclui os quocientes não triviais.',
- riemann:'Se G fosse estabelecida, Z excluiria também zeros não triviais à esquerda da reta crítica. Assim, todos estariam na reta. A justificação de G é justamente a dificuldade.'
+ riemann:'G exclui zeros à direita. Para zeta, Z usa a equação funcional para excluir também os zeros não triviais à esquerda. A figura mostra a reflexão com conjugação, à mesma altura. A edição compacta usa 1 − s. Abra o leitor para investigar como E e L1 sustentam G.'
 }
 function bordas(n,omitir){
  const termos=Array.from({length:n},(_,i)=>2*i+1).slice(omitir?1:0)

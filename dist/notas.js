@@ -57,6 +57,10 @@ function openNote(a){
  pop('<small>Nota ilustrada · '+a.tipo+'</small><h2>'+a.titulo+'</h2><div id="notePdf" aria-live="polite">Preparando PDF…</div><p>'+a.pergunta+'</p><div class="paper"><strong>'+s.params+'</strong>'+pic+'<div class="answer">'+esc(s.answer)+'</div><p>'+s.detail+'</p></div><div class="review">'+s.formula+'</div><p>'+s.description+'</p>'+a.passos.map(([key,name,exp,desc])=>'<div class="step"><h3>'+key+' · '+name+'</h3><div class="rule">'+esc(exp)+'</div><p>'+esc(desc)+'</p></div>').join('')+'<div class="limit"><b>Alcance</b> · '+a.limite+'</div><p class="muted">Em roteiros maiores, … pode indicar premissas omitidas. <a href="notacao.html?caso='+a.id+'#mapas">Como interpretar este mapa</a></p><div class="sources">'+a.refs.map(r=>'<a href="'+r[1]+'" target="_blank" rel="noopener">'+r[0]+'</a>').join('')+'</div>')
  $('dialog').classList.add('reading')
  const target=$('#notePdf')
+ if(a.id==='pares'){
+  target.innerHTML='<button class="outline" onclick="window.print()">Imprimir ou salvar esta nota em PDF</button>'
+  return
+ }
  makeNote(s).then(blob=>{
  if(!target.isConnected||!$('dialog').open)return
  lastNoteUrl=URL.createObjectURL(blob)

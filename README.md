@@ -10,6 +10,8 @@ Aplicativo de estudo da notação Toi32, de Renato Toi e Baita Aceleradora. Cada
 
 Salve o leitor como `leitor.html` e abra no navegador. Ele funciona localmente, sem instalação. Escolha um marco para consultar a fonte ou abrir um módulo `.lean` do seu computador. Experimente a soma dos pares e exporte cada mapa em Markdown ou JSON. Para compartilhar a justificativa pessoal, marque a opção de incluí-la na exportação.
 
+Na versão deste repositório, abra **Leitor e verificação Lean** no menu ou use `/lean.html#G` no servidor local. A página permite consultar um arquivo de até 5 MiB e conferir o nome na linha indicada. A opção **Exportar mapa** existe nos sete casos. O leitor oferece também a versão ampliada de Riemann. O site público tem ciclo de publicação independente.
+
 ## Como ler e usar Toi32
 
 [Guia interativo](https://toi32.baita.ac/notacao.html) · [Guia em PDF](dist/BAITA_Toi32_Guia_Notacao.pdf)
@@ -26,12 +28,13 @@ Use o mapa para localizar uma dúvida, explicar uma passagem ou identificar onde
 |---|---|---|
 | Soma dos ímpares | Q ← A + T | Prova por diferença de quadrados |
 | Números triangulares | S ← D + R | Prova por duplicação |
+| Soma dos pares | E ← D + S | Prova por duas escadas de peças |
 | Pitágoras | P ← C + M | Prova por áreas |
 | Fermat | F ← R + W | Esboço com resultados externos |
 | Poincaré | P ← H + G | Analogia com laços em superfícies |
-| Riemann | RH ← G + Z | Implicação condicional com pontos hipotéticos |
+| Riemann | RH ← G + Z | Pontos hipotéticos e leitura de 16 marcos em Lean |
 
-Em cada caso, selecione **Entenda este roteiro** para abrir o mapa comentado. O guia inclui uma atividade sobre os números pares para testar a aplicação da mesma ideia em outro contexto.
+Em cada caso, selecione **Entenda este roteiro** para abrir o mapa comentado. Em **Soma dos pares**, compare as duas cores das fileiras com o caso dos números triangulares.
 
 ## Execução local
 
@@ -41,7 +44,7 @@ Com Python 3, a partir da raiz do projeto, execute
 python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 ```
 
-Abra [o laboratório local](http://127.0.0.1:8080/). Os arquivos estáticos já incluem as fontes, os diagramas e as seis notas. Use HTTP para permitir que o navegador carregue os modelos de PDF.
+Abra [o laboratório local](http://127.0.0.1:8080/). Os arquivos estáticos já incluem as fontes, os diagramas e seis modelos de notas em PDF. A sétima nota, dos pares, oferece impressão pelo navegador e captura a configuração escolhida. Use HTTP para permitir que o navegador carregue os modelos de PDF.
 
 ## Testes
 
@@ -52,6 +55,16 @@ node verificar.cjs
 ```
 
 A verificação cobre as combinações dos controles e a correspondência dos parâmetros com os diagramas das notas. Os testes de interface e a revisão das hipóteses matemáticas são etapas separadas.
+
+### Conferência do mapa de Riemann
+
+Com a [edição compacta de referência](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact) no computador, execute a partir da raiz deste projeto
+
+```sh
+node extrair-lean.cjs /caminho/para/grh-compact/src > mapa.json
+```
+
+O programa lê os nomes e as expressões finais dos cinco teoremas em Main.lean, localiza os tipos em Statements.lean e confere os nomes dos 16 marcos. Os identificadores curtos, as explicações, as referências e a seleção pedagógica vêm de `docs/riemann.json`. A extração textual vale para esta edição e pressupõe a revisão indicada. Ela não verifica o conteúdo completo dos arquivos nem substitui o compilador Lean.
 
 ## Manutenção
 

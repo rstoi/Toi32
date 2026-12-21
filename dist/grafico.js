@@ -7,7 +7,15 @@ const tx=(x,y,t,col='#382459',sz=16)=>'<text x="'+x+'" y="'+y+'" fill="'+col+'" 
 const dot=(x,y,r,col)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'"/>'
 function draw(id,v,toro=false){
  let [n,b,c,e]=v,s='',res='',exp=''
- if(id==='impares'||id==='triangulares'){
+ if(id==='pares'){
+ const size=Math.min(152/n,32)
+ for(let k=1;k<=n;k++)for(let j=-k;j<k;j++){
+  s+=box(180+j*size+1,111+(k-1-n/2)*size+1,size-2,size-2,j<0?roxo:rosa,Math.min(4,size*.15))
+ }
+ const terms=Array.from({length:n},(_,j)=>2*(j+1))
+ res=(n<6?terms.join(' + '):'2 + 4 + … + '+2*n)+' = '+n*(n+1)
+ exp='Cada cor tem '+(n*(n+1)/2)+(n===1?' peça. ':' peças. ')+'Total de '+n+' × '+(n+1)+' = '+n*(n+1)+'.'
+ }else if(id==='impares'||id==='triangulares'){
  let odd=id==='impares',m=odd?n:n+1,d=Math.min(180/n,265/m),x=180-m*d/2,y=114-n*d/2
  for(let i=0;i<n;i++)for(let j=0;j<m;j++){
  let k=Math.max(i,j),col=odd?(k===n-1?rosa:cores[k]):j<=i?roxo:rosa

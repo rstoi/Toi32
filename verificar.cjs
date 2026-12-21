@@ -10,6 +10,10 @@ for(const c of casos){
  for(const tor of c.id==='poincare'?[false,true]:[false]){
  let [svg,ans,exp]=draw(c.id,v,tor);assert(!/undefined|NaN|Infinity/.test(svg+ans+exp));count++
  let [n,b,m,t]=v
+ if(c.id==='pares'){
+  for(const cor of ['#56339b','#c11b81'])assert.equal(svg.split('fill="'+cor+'"').length-1,n*(n+1)/2)
+  assert(ans.endsWith('= '+n*(n+1)))
+ }
  if(c.id==='impares')assert.equal((svg.match(/<rect /g)||[]).length,n*n)
  if(c.id==='triangulares')assert.equal((svg.match(/<rect [^>]*fill="#56339b"/g)||[]).length,n*(n+1)/2)
  if(c.id==='pitagoras')assert(ans.endsWith('= '+((n+b)**2-2*n*b)))
@@ -37,7 +41,7 @@ for(const a of casos){
  check([])
 }
 console.log({notas:total})
-// Correspondência dos exemplos do guia com os seis roteiros.
+// Correspondência dos exemplos do guia com os sete roteiros.
 const {guias,bordas}=Function(readFileSync('dist/guia.js','utf8')+'\nreturn {guias,bordas}')()
 assert.deepEqual(Object.keys(guias),casos.map(c=>c.id))
 for(const c of casos)assert(guias[c.id].length>60)
@@ -49,4 +53,28 @@ for(let n=2;n<=7;n++)for(const retirar of [false,true]){
  assert.equal(termos.reduce((a,b)=>a+b,0),total)
  assert.deepEqual([...new Set(visiveis)].map(k=>visiveis.filter(v=>v===k).length),termos)
 }
-console.log({mapasDoGuia:6,configuracoesDeBorda:12})
+console.log({mapasDoGuia:casos.length,configuracoesDeBorda:12})
+
+const app=readFileSync('dist/app.js','utf8')
+Function(app)
+const {mapaCaso,emMarkdown}=Function(app.slice(app.indexOf('function mapaCaso('))+'\nreturn {mapaCaso,emMarkdown}')()
+for(const c of casos){
+ const m=mapaCaso(c)
+ assert(!m.justificativa)
+ assert.equal(m.etapas.length,3)
+ assert(emMarkdown(m).includes(m.alvo+' ← '+c.mapa.split(' ').slice(1).join(' + ')))
+ assert.equal(JSON.parse(JSON.stringify(mapaCaso(c,'texto'))).justificativa.texto,'texto')
+ assert(emMarkdown(mapaCaso(c,'texto')).includes('    texto'))
+}
+const leitor=readFileSync('dist/lean.html','utf8').split('<script>')[1].split('</script>')[0]
+Function(leitor)
+const mapa=JSON.parse(readFileSync('docs/riemann.json','utf8'))
+assert.equal(mapa.etapas.length,16)
+assert.equal(mapa.teoremas.length,5)
+assert.deepEqual(JSON.parse(leitor.split('const rh=')[1].split(',pares=')[0]),mapa)
+for(const e of mapa.etapas){
+ assert(e.fonte.includes(mapa.revisao))
+ assert(e.fonte.includes('#L'+e.linha))
+ for(const k of e.apoios)assert(mapa.etapas.some(x=>x.id===k))
+}
+console.log({exportacoes:casos.length,marcos:mapa.etapas.length})

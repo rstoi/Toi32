@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Como ler e usar a notação Toi32 · Baita</title>
-<meta name="description" content="Aprenda a identificar uma conclusão, conferir seus apoios e reconstruir o argumento. Experimente a soma dos ímpares e explore seis mapas Toi32.">
+<meta name="description" content="Aprenda a identificar uma conclusão, conferir seus apoios e reconstruir o argumento. Experimente a soma dos ímpares e explore sete mapas Toi32.">
 <link rel="icon" href="baita.png"><link rel="stylesheet" href="estilo.css"><link rel="stylesheet" href="guia.css">
 </head>
 <body>
@@ -13,7 +13,7 @@
 <small>Guia de leitura</small>
 <h1>Como ler e usar a notação Toi32</h1>
 <p class="intro">De que depende uma conclusão? A notação Toi32, proposta por Renato Toi, dá nomes curtos às afirmações de um argumento e mostra quais delas sustentam cada passo. No laboratório, essas relações formam um <strong>mapa de leitura</strong>.</p>
-<div class="links"><a href="#exemplo">Testar um exemplo</a><a href="#mapas">Explorar os seis casos</a><a href="BAITA_Toi32_Guia_Notacao.pdf" download>Baixar guia em PDF</a></div>
+<div class="links"><a href="#exemplo">Testar um exemplo</a><a href="lean.html">Riemann em Lean</a><a href="#mapas">Explorar os sete casos</a><a href="BAITA_Toi32_Guia_Notacao.pdf" download>Baixar guia em PDF</a></div>
 <section aria-labelledby="ler">
 <h2 id="ler">O que significa cada sinal?</h2>
 <p>Veja como representar a ideia de que os primeiros ímpares positivos, somados a partir de 1, formam um quadrado.</p>
@@ -59,6 +59,6 @@
 <section><h2>Escreva seu primeiro roteiro</h2>
 <p>Escolha uma afirmação e dê um nome a ela. Anote o domínio e as hipóteses. Dê um nome a cada apoio, desenhe a seta e escreva a regra que liga os apoios à conclusão. Registre onde conferir o que ficou de fora.</p>
 <div class="task"><b>Exercício</b><p>Quanto vale 2 + 4 + … + 2n para n inteiro positivo? Use E para a conclusão, D para colocar 2 em evidência e S para a soma de 1 até n.</p>
-<details><summary>Conferir a solução</summary><p><strong>E ← D + S.</strong> Por D, a soma é 2(1 + 2 + … + n). O caso dos números triangulares dá S = n(n + 1)/2. Substituir S e cancelar o fator 2 produz E = n(n + 1). Confira com n = 4, pois 2 + 4 + 6 + 8 = 20.</p><a href="./#triangulares">Rever a justificativa de S</a></details></div></section>
+<details><summary>Conferir a solução</summary><p><strong>E ← D + S.</strong> Por D, a soma é 2(1 + 2 + … + n). O caso dos números triangulares dá S = n(n + 1)/2. Substituir S e cancelar o fator 2 produz E = n(n + 1). Confira com n = 4, pois 2 + 4 + 6 + 8 = 20.</p><a href="./#triangulares">Rever a justificativa de S</a> · <a href="./#pares">Testar os pares</a></details></div></section>
 <footer>Renato Toi · Baita Aceleradora · 20 de dezembro de 2026<br><a href="https://github.com/rstoi/Toi32">Código e referências do projeto</a> · <a class="back" href="./">Voltar ao laboratório</a></footer>
 </main><script src="casos.js"></script><script src="guia.js"></script></body></html>
